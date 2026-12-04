@@ -25,8 +25,9 @@ const About = () => {
   const { colorMode } = useColorMode();
 
   const technologies = [
-    "Python", "Java", "React.js", "Angular",
-    "C++", "TypeScript", "HTML & CSS", "Agentic AI",
+    "Python", "TypeScript", "Java",
+    "React & Next.js", "React Native", "C++",
+    "Supabase & PostgreSQL", "Angular", "Agentic AI",
   ];
 
   return (
@@ -42,7 +43,11 @@ const About = () => {
         </Text>
 
         <Text fontSize={{ base: "sm", md: "md" }} mb={{ base: 4, md: 6 }}>
-          Currently building <HighlightRed>Sanctum</HighlightRed>, a b2b SaaS platform helping organizations streamline membership & engagement. If you are interested in early access, I'd love to chat.
+          On the side I'm building <HighlightRed>Sanctum</HighlightRed>, a b2b SaaS platform helping organizations streamline membership & engagement, now live on the App Store. If your organization could use it, I'd love to chat.
+        </Text>
+
+        <Text fontSize={{ base: "sm", md: "md" }} mb={{ base: 4, md: 6 }}>
+          Lately I've also been shipping developer tools and data projects, like <HighlightRed>Flight Deck</HighlightRed>, a Claude Code plugin with 1,600+ installs, and <HighlightRed>Third Places</HighlightRed>, a 3D map of public gathering spaces across 10 US metros.
         </Text>
 
         <Heading as="h3" size={{ base: "sm", md: "md" }} mb={{ base: 3, md: 4 }}>
