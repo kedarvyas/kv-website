@@ -26,8 +26,8 @@ const About = () => {
 
   const technologies = [
     "Python", "TypeScript", "Java",
-    "React & Next.js", "React Native", "C++",
-    "Supabase & PostgreSQL", "Angular", "Agentic AI",
+    "React & Next.js", "Angular", "C++",
+    "PostgreSQL", "Kubernetes & Terraform", "Agentic AI & MCP",
   ];
 
   return (
@@ -37,8 +37,8 @@ const About = () => {
       </Heading>
       <Box>
         <Text fontSize={{ base: "sm", md: "md" }} mb={{ base: 4, md: 6 }}>
-          I am a passionate <HighlightGray>Software Engineer</HighlightGray> with 3 years of experience.
-          Currently at <HighlightRed>Booz Allen Hamilton</HighlightRed> as a <HighlightGray>Software Engineer II, Artificial Intelligence</HighlightGray>.
+          I am a passionate <HighlightGray>Software Engineer</HighlightGray> with 4.5 years of experience.
+          Currently at <HighlightRed>Booz Allen Hamilton</HighlightRed> as a <HighlightGray>Software Engineer II, Artificial Intelligence</HighlightGray>, working across AI tooling, Kubernetes platform infrastructure, and digital twin applications.
           Previously at <HighlightRed>L3Harris Technologies</HighlightRed> on the <HighlightRed>Advanced Tracking and Launch Analysis System (ATLAS)</HighlightRed>, the U.S. Space Force platform used to deliver space domain awareness for NASA's <HighlightRed>Artemis II</HighlightRed> lunar mission.
         </Text>
 
@@ -47,7 +47,7 @@ const About = () => {
         </Text>
 
         <Text fontSize={{ base: "sm", md: "md" }} mb={{ base: 4, md: 6 }}>
-          Lately I've also been shipping developer tools and data projects, like <HighlightRed>Flight Deck</HighlightRed>, a Claude Code plugin with 1,600+ installs, and <HighlightRed>Third Places</HighlightRed>, a 3D map of public gathering spaces across 10 US metros.
+          Lately I've also been shipping developer tools and data projects, like <HighlightRed>Flight Deck</HighlightRed>, a Claude Code plugin with 2,000+ installs, and <HighlightRed>Third Places</HighlightRed>, a 3D map of public gathering spaces across 10 US metros.
         </Text>
 
         <Heading as="h3" size={{ base: "sm", md: "md" }} mb={{ base: 3, md: 4 }}>

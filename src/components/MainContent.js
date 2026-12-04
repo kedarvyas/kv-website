@@ -75,7 +75,7 @@ const MainContent = () => {
         </Text>
       </Box>
       <Text fontSize={{ base: "sm", md: "md" }} mb={4} color={colorMode === 'dark' ? 'gray.300' : 'gray.800'}>
-        I am a software engineer from Nashville, Tennessee. I enjoy learning, building, and exploring new technologies. Currently building AI at Booz Allen Hamilton. University of Tennessee alumnus.
+        I am a software engineer from Nashville, Tennessee, now based in Washington, DC. I enjoy learning, building, and exploring new technologies. Currently building AI at Booz Allen Hamilton. University of Tennessee alumnus.
       </Text>
       <Link href="mailto:kedar.m.vyas@gmail.com" color={colorMode === 'dark' ? '#BB86FC' : 'brand.500'} fontSize={{ base: "xs", md: "sm" }}>
         kedar.m.vyas@gmail.com

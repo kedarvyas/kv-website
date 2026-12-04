@@ -14,7 +14,7 @@ const FeaturedWork = () => {
     },
     {
       title: 'Flight Deck',
-      description: 'A Claude Code plugin that puts a spaceship-style readout above the prompt: context fill with NOMINAL / CAUTION / ALERT states, token I/O, tool count, and elapsed time. Published to the Claude plugin directory, where it passed 1,600 installs and 270,000 session loads in its first three weeks with zero errors and no promotion.',
+      description: 'A Claude Code plugin that puts a spaceship-style readout above the prompt: context fill with NOMINAL / CAUTION / ALERT states, token I/O, tool count, and elapsed time. Published to the Claude plugin directory, where it has passed 2,000 installs and 270,000 session loads with zero errors and no promotion. Built with no network, filesystem, or process access to pass the directory\'s static security review.',
       imageUrl: '/flight-deck.png',
       type: 'Developer Tool',
       technologies: ['TypeScript', 'Claude Code', 'GitHub Actions'],
@@ -40,6 +40,7 @@ const FeaturedWork = () => {
       title: 'FPL League Hub',
       description: 'A live companion app for a Fantasy Premier League head-to-head league: live matchups with provisional bonus, standings, player pages, and a transfer planner. Moving per-manager requests into Supabase Edge Functions cut upstream API calls per page from ~49 to 4 and got past the FPL API\'s firewall. Covered by 218 tests.',
       imageUrl: '/fpl-league-hub.jpg',
+      imagePosition: 'top',
       type: 'Web Application',
       technologies: ['React', 'TypeScript', 'Supabase Edge Functions', 'Deno', 'Tailwind CSS'],
       projectUrl: 'https://tacticosfplhub.netlify.app/'
