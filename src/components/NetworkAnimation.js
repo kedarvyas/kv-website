@@ -1,108 +1,95 @@
 import React, { useEffect, useRef } from 'react';
-import { Box, useMediaQuery, useColorMode } from '@chakra-ui/react';
+import { Box } from '@chakra-ui/react';
+import { usePalette, prefersReducedMotion } from '../theme/ThemeMode';
 
+// The node network that sits behind the hero photo.
 const NetworkAnimation = () => {
   const canvasRef = useRef(null);
-  const [isMobile] = useMediaQuery("(max-width: 48em)");
-  const { colorMode } = useColorMode();
+  const palette = usePalette();
+  const colorsRef = useRef({ node: palette.accentRgb, line: palette.networkLine });
+
+  useEffect(() => {
+    colorsRef.current = { node: palette.accentRgb, line: palette.networkLine };
+  }, [palette.accentRgb, palette.networkLine]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
     let animationFrameId;
+    let width = 0;
+    let height = 0;
+    const reduced = prefersReducedMotion();
 
-    const resizeCanvas = () => {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.offsetWidth;
+      height = canvas.offsetHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
+    resize();
+    window.addEventListener('resize', resize);
 
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+    const nodes = Array.from({ length: width < 360 ? 16 : 24 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.5 + 2,
+      vx: (Math.random() - 0.5) * 0.9,
+      vy: (Math.random() - 0.5) * 0.9,
+    }));
 
-    const nodes = [];
-    const numNodes = isMobile ? 10 : 20;
-
-    class Node {
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 3 + 2;
-        this.speedX = Math.random() * 1 - 0.55;
-        this.speedY = Math.random() * 1 - 0.55;
-      }
-
-      update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-
-        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-      }
-
-      draw() {
-        ctx.fillStyle = colorMode === 'dark' ? '#BB86FC' : 'rgba(220, 20, 60, 0.7)';
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    for (let i = 0; i < numNodes; i++) {
-      nodes.push(new Node());
-    }
-
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      const { node, line } = colorsRef.current;
       for (let i = 0; i < nodes.length; i++) {
-        nodes[i].update();
-        nodes[i].draw();
-
+        const n = nodes[i];
+        if (!reduced) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+        }
         for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].x - nodes[j].x;
-          const dy = nodes[i].y - nodes[j].y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < 100) {
-            ctx.strokeStyle = colorMode === 'dark'
-              ? `rgba(255,255,255,${1 - distance / 100})`
-              : `rgba(0, 0, 0, ${1 - distance / 100})`;
-            ctx.lineWidth = 1.5;
+          const m = nodes[j];
+          const d = Math.hypot(n.x - m.x, n.y - m.y);
+          if (d < 110) {
+            ctx.strokeStyle = `rgba(${line}, ${0.55 * (1 - d / 110)})`;
+            ctx.lineWidth = 1.2;
             ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
             ctx.stroke();
           }
         }
+        ctx.fillStyle = `rgba(${node}, 0.85)`;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fill();
       }
-
-      animationFrameId = requestAnimationFrame(animate);
     };
 
-    animate();
+    const loop = () => {
+      draw();
+      animationFrameId = requestAnimationFrame(loop);
+    };
+    if (reduced) draw();
+    else loop();
 
     return () => {
       cancelAnimationFrame(animationFrameId);
-      window.removeEventListener('resize', resizeCanvas);
+      window.removeEventListener('resize', resize);
     };
-  }, [isMobile, colorMode]);
+  }, []);
 
   return (
-    <Box width="100%" height="100%" position="relative">
+    <Box width="100%" height="100%" position="relative" aria-hidden="true">
       <canvas
         ref={canvasRef}
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-        }}
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
       />
     </Box>
   );
 };
 
 export default NetworkAnimation;
-
-

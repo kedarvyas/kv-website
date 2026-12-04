@@ -10,6 +10,12 @@
       content="Kedar Vyas: software engineer building AI at Booz Allen Hamilton, and the projects I build on the side."
     />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <!--
       manifest.json provides metadata used when your web app is installed on a
       user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
@@ -25,6 +31,16 @@
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
     <title>Kedar Vyas</title>
+    <script>
+      // Paint the saved theme's background before React loads, so a dark-mode reload doesn't flash white.
+      (function () {
+        try {
+          var mode = localStorage.getItem('kv-theme-mode');
+          var bg = { dark: '#0e0e11', minimal: '#f5f1ea' }[mode] || '#ffffff';
+          document.documentElement.style.background = bg;
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

@@ -1,26 +1,27 @@
 import React from 'react';
-import { Box, Text, useColorMode } from '@chakra-ui/react';
+import { Box, Flex, Text } from '@chakra-ui/react';
+import { usePalette } from '../theme/ThemeMode';
 
 const Footer = () => {
-  const { colorMode } = useColorMode();
+  const p = usePalette();
   return (
-    <Box
-      as="footer"
-      width="100%"
-      py={4}
-      textAlign="center"
-      borderTop="1px solid"
-      borderColor={colorMode === 'dark' ? 'gray.700' : 'gray.100'}
-      bg={colorMode === 'dark' ? 'gray.900' : 'white'}
-    >
-      <Text
-        fontSize="sm"
+    <Box as="footer" borderTop="1px solid" borderColor={p.border} bg={p.bg}>
+      <Flex
+        maxW="1120px"
+        mx="auto"
+        px={{ base: 5, md: 8 }}
+        py={6}
+        justify="space-between"
+        align="center"
+        gap={3}
+        direction={{ base: 'column', sm: 'row' }}
         fontFamily="mono"
-        color={colorMode === 'dark' ? 'gray.400' : 'gray.600'}
-        letterSpacing="wide"
+        fontSize="xs"
+        color={p.faint}
       >
-        built on earth by a human
-      </Text>
+        <Text>© {new Date().getFullYear()} Kedar Vyas</Text>
+        <Text letterSpacing="wide">built on earth by a human</Text>
+      </Flex>
     </Box>
   );
 };
